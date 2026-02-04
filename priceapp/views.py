@@ -7,6 +7,9 @@ from .models import Product
 from .serializers import ProductSerializer
 from .filters import ProductFilter
 
+from django.http import HttpResponse
+from django.views import View
+
 class ProductViewSet(ModelViewSet):
     queryset=Product.objects.all()
     serializer_class=ProductSerializer
@@ -23,3 +26,7 @@ class ProductViewSet(ModelViewSet):
 
     def perform_create(self, serializer):
         return serializer.save(owner=self.request.user)
+    
+class Home(View):
+    def get(self, request):
+        return HttpResponse("Welcome to shop!")
