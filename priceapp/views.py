@@ -3,8 +3,8 @@ from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from rest_framework.filters import SearchFilter, OrderingFilter
 from django_filters.rest_framework import DjangoFilterBackend
 
-from .models import Product
-from .serializers import ProductSerializer
+from .models import Product, Category  
+from .serializers import ProductSerializer, CategorySerializer  
 from .filters import ProductFilter
 
 from django.http import HttpResponse
@@ -26,6 +26,11 @@ class ProductViewSet(ModelViewSet):
 
     def perform_create(self, serializer):
         return serializer.save(owner=self.request.user)
+
+class CategoryViewSet(ModelViewSet):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
     
 class Home(View):
     def get(self, request):
